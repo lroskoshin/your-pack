@@ -71,6 +71,15 @@
         "tsConfigPath": "libs/twitter/tsconfig.lib.json"
       }
     },
+    "substack": {
+      "type": "library",
+      "root": "libs/substack",
+      "entryFile": "index",
+      "sourceRoot": "libs/substack/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/substack/tsconfig.lib.json"
+      }
+    },
     "your-pack": {
       "type": "application",
       "root": "apps/your-pack",

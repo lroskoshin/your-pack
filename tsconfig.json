@@ -48,6 +48,12 @@
       ],
       "@app/twitter/*": [
         "libs/twitter/src/*"
+      ],
+      "@app/substack": [
+        "libs/substack/src"
+      ],
+      "@app/substack/*": [
+        "libs/substack/src/*"
       ]
     }
   }

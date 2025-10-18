@@ -8,6 +8,7 @@ import { PackService } from './pack.service';
 import {
   EDIT_PACK_TWITTER_SCENE,
   EDIT_PACK_TELEGRAM_SCENE,
+  EDIT_PACK_SUBSTACK_SCENE,
   CREATE_PACK_SCENE,
 } from './constants';
 import { fmt } from 'telegraf/format';
@@ -127,6 +128,26 @@ export class PackUpdate implements OnModuleInit {
       ]);
     }
 
+    if ((pack as any).substackProvider) {
+      keyboard.push([
+        {
+          text: ctx.t('edit_substack'),
+          callback_data: `provider:substack:edit:${pack.id}`,
+        },
+        {
+          text: ctx.t('delete_substack'),
+          callback_data: `provider:substack:delete:${pack.id}`,
+        },
+      ]);
+    } else {
+      keyboard.push([
+        {
+          text: ctx.t('add_substack'),
+          callback_data: `provider:substack:add:${pack.id}`,
+        },
+      ]);
+    }
+
     keyboard.push([
       {
         text: ctx.t('check_pack'),
@@ -172,6 +193,12 @@ export class PackUpdate implements OnModuleInit {
     await ctx.scene.enter(EDIT_PACK_TWITTER_SCENE, { packId: data.packId });
   }
 
+  @Action(/^provider:substack:(add|edit):(.+)$/)
+  async handleSubstackAction(@Ctx() ctx: UserContext) {
+    const data = await this.ensureData(ctx);
+    await ctx.scene.enter(EDIT_PACK_SUBSTACK_SCENE, { packId: data.packId });
+  }
+
   @Action(/^provider:telegram:delete:(.+)$/)
   async deleteTelegram(@Ctx() ctx: UserContext) {
     const data = await this.ensureData(ctx);
@@ -186,6 +213,13 @@ export class PackUpdate implements OnModuleInit {
     await ctx.reply(ctx.t('twitter_deleted'));
   }
 
+  @Action(/^provider:substack:delete:(.+)$/)
+  async deleteSubstack(@Ctx() ctx: UserContext) {
+    const data = await this.ensureData(ctx);
+    await this.packService.deleteSubstack(data.userId, data.packId);
+    await ctx.reply(ctx.t('substack_deleted'));
+  }
+
   @Action(/^check_pack:(.+)$/)
   async checkPack(@Ctx() ctx: UserContext) {
     const data = await this.ensureData(ctx);
@@ -197,6 +231,7 @@ export class PackUpdate implements OnModuleInit {
       ctx.t('check_pack_result', {
         telegramMembers: result.telegramMembers,
         twitterFollowers: result.twitterFollowers,
+        substackSubscribers: result.substackSubscribers,
         packName: result.packName,
       }),
       {

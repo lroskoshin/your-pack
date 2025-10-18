@@ -29,6 +29,9 @@ Create packs of your social accounts and track audience in one place.
   add_twitter: 'Add Twitter',
   edit_twitter: 'Edit Twitter',
   delete_twitter: 'Delete Twitter',
+  add_substack: 'Add Substack',
+  edit_substack: 'Edit Substack',
+  delete_substack: 'Delete Substack',
   action_not_implemented: 'This action is not implemented yet',
   telegram_add_instructions:
     'Send me group or channel name to add it to pack, does not work with private channels',
@@ -43,12 +46,18 @@ Create packs of your social accounts and track audience in one place.
   twitter_add_error: 'Twitter profile id is required',
   telegram_add_success: 'Telegram added to pack',
   telegram_add_error: 'Telegram name is required',
+  substack_add_instructions:
+    'Send me substack publication id (subdomain), example: notboring',
+  substack_add_success: 'Substack added to pack',
+  substack_add_error: 'Substack publication id is required',
+  substack_deleted: 'Substack deleted',
   edit_pack_close: 'Close',
   edit_pack_closed: 'Pack editor closed',
   error_creating_pack: 'Error creating pack {{error}}',
   check_pack_result: `<i>Pack {{packName}} check result:</i>
 <b>Telegram members:</b> {{telegramMembers}}
-<b>Twitter followers:</b> {{twitterFollowers}}`,
+<b>Twitter followers:</b> {{twitterFollowers}}
+<b>Substack subscribers:</b> {{substackSubscribers}}`,
   check_pack: 'Check pack',
   delete_pack: 'Delete pack',
   copy_pack_url: 'Copy pack url',

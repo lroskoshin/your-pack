@@ -12,6 +12,7 @@ import { session } from 'telegraf';
 import { AdminModule } from './admin/admin.module';
 import { GramModule } from '@app/gram';
 import { TwitterModule } from '@app/twitter';
+import { SubstackModule } from '@app/substack';
 import { CacheModule } from '@nestjs/cache-manager';
 import { createKeyv } from '@keyv/redis';
 
@@ -28,6 +29,7 @@ import { createKeyv } from '@keyv/redis';
       inject: [ConfigService<Env>],
     }),
     TwitterModule,
+    SubstackModule,
     GramModule,
     TelegrafModule.forRootAsync({
       imports: [UserModule],

@@ -8,6 +8,7 @@ model User {
   packs            Pack[]
   TelegramProvider TelegramProvider[]
   TwitterProvider  TwitterProvider[]
+  SubstackProvider SubstackProvider[]
 
   @@index([telegramId])
 }

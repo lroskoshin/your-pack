@@ -6,6 +6,7 @@ model Pack {
   user             User              @relation(fields: [userId], references: [id])
   telegramProvider TelegramProvider?
   twitterProvider  TwitterProvider?
+  substackProvider SubstackProvider?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

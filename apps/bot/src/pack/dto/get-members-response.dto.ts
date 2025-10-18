@@ -16,4 +16,11 @@ export class GetMembersResponseDto {
   @IsOptional()
   @Expose()
   twitterFollowers?: number;
+
+  @IsNumber()
+  @IsPositive()
+  @IsInt()
+  @IsOptional()
+  @Expose()
+  substackSubscribers?: number;
 }

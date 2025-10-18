@@ -1,8 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '@app/prisma';
-import { Pack, TelegramProvider, TwitterProvider } from '@prisma/client';
+import {
+  Pack,
+  TelegramProvider,
+  TwitterProvider,
+  SubstackProvider,
+} from '@prisma/client';
 import { GramService } from '@app/gram';
 import { TwitterService } from '@app/twitter';
+import { SubstackService } from '@app/substack';
 import { ConfigService } from '@nestjs/config';
 import { Env } from '@app/config';
 
@@ -13,6 +19,7 @@ export class PackService {
     private readonly gramService: GramService,
     private readonly twitterService: TwitterService,
     private readonly configService: ConfigService<Env>,
+    private readonly substackService: SubstackService,
   ) {}
 
   public async getPackSecurely(userId: string, packId: string) {
@@ -21,6 +28,7 @@ export class PackService {
       include: {
         telegramProvider: true,
         twitterProvider: true,
+        substackProvider: true,
       },
     });
     if (!pack) {
@@ -35,6 +43,7 @@ export class PackService {
       include: {
         telegramProvider: true,
         twitterProvider: true,
+        substackProvider: true,
       },
     });
   }
@@ -61,6 +70,19 @@ export class PackService {
     });
   }
 
+  public async addSubstack(
+    userId: string,
+    packId: string,
+    publicationId: string,
+  ): Promise<null | SubstackProvider> {
+    const pack = await this.getPackSecurely(userId, packId);
+    return this.prisma.substackProvider.upsert({
+      where: { packId: pack.id },
+      update: { publicationId },
+      create: { publicationId, packId: pack.id, userId },
+    });
+  }
+
   public async deleteTelegram(userId: string, packId: string) {
     const pack = await this.getPackSecurely(userId, packId);
     return this.prisma.telegramProvider.delete({
@@ -71,6 +93,13 @@ export class PackService {
   public async deleteTwitter(userId: string, packId: string) {
     const pack = await this.getPackSecurely(userId, packId);
     return this.prisma.twitterProvider.delete({
+      where: { packId: pack.id },
+    });
+  }
+
+  public async deleteSubstack(userId: string, packId: string) {
+    const pack = await this.getPackSecurely(userId, packId);
+    return this.prisma.substackProvider.delete({
       where: { packId: pack.id },
     });
   }
@@ -100,6 +129,7 @@ export class PackService {
     pack: Pack & {
       telegramProvider: TelegramProvider | null;
       twitterProvider: TwitterProvider | null;
+      substackProvider: SubstackProvider | null;
     },
   ) {
     const result: CheckPackResult = {
@@ -115,16 +145,25 @@ export class PackService {
         pack.twitterProvider.profileId,
       );
     }
+    if (pack.substackProvider) {
+      result.substackSubscribers =
+        await this.substackService.getSubscribersCount(
+          pack.substackProvider.publicationId,
+        );
+    }
     return result;
   }
 
   public async deletePack(userId: string, packId: string) {
     const pack = await this.getPackSecurely(userId, packId);
-    const [, , deletedPack] = await this.prisma.$transaction([
+    const [, , , deletedPack] = await this.prisma.$transaction([
       this.prisma.telegramProvider.deleteMany({
         where: { packId: pack.id, userId },
       }),
       this.prisma.twitterProvider.deleteMany({
+        where: { packId: pack.id, userId },
+      }),
+      this.prisma.substackProvider.deleteMany({
         where: { packId: pack.id, userId },
       }),
       this.prisma.pack.delete({ where: { id: pack.id } }),
@@ -148,4 +187,5 @@ type CheckPackResult = {
   packName: string;
   telegramMembers?: number;
   twitterFollowers?: number;
+  substackSubscribers?: number;
 };

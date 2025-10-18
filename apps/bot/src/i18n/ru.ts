@@ -29,6 +29,9 @@ export default {
   add_twitter: 'Добавить Twitter',
   edit_twitter: 'Редактировать Twitter',
   delete_twitter: 'Удалить Twitter',
+  add_substack: 'Добавить Substack',
+  edit_substack: 'Редактировать Substack',
+  delete_substack: 'Удалить Substack',
   action_not_implemented: 'Действие пока не реализовано',
   telegram_add_instructions:
     'Отправьте мне название группы или канала, чтобы добавить его в pack, не работает с приватными каналами',
@@ -39,16 +42,22 @@ export default {
   twitter_already_added: 'Twitter уже добавлен',
   twitter_add_instructions:
     'Отправьте мне twitter profile id, чтобы добавить его в pack, пример: elonmusk',
+  substack_add_instructions:
+    'Отправьте substack publication id (поддомен), пример: notboring',
   edit_pack_close: 'Закрыть',
   edit_pack_closed: 'Редактор pack закрыт',
   error_creating_pack: 'Ошибка создания pack: {{error}}',
   check_pack_result: `<i>Результат проверки pack {{packName}}:</i>
 <b>Члены Telegram:</b> {{telegramMembers}}
-<b>Подписчики Twitter:</b> {{twitterFollowers}}`,
+<b>Подписчики Twitter:</b> {{twitterFollowers}}
+<b>Подписчики Substack:</b> {{substackSubscribers}}`,
   check_pack: 'Проверить pack',
   delete_pack: 'Удалить pack',
   copy_pack_url: 'Скопировать ссылку на pack',
   create_pack_instructions:
     'Отправьте мне название pack, чтобы создать новый, пример: mypack',
   pack_deleted: 'Pack {{packName}} удален успешно',
+  substack_add_success: 'Substack добавлен в pack',
+  substack_add_error: 'Substack publication id обязателен',
+  substack_deleted: 'Substack удален',
 };
